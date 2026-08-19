@@ -1,12 +1,35 @@
 import { profile } from "@/lib/data";
 import Reveal from "./Reveal";
 import ResumeButton from "./ResumeButton";
+import CopyButton from "./CopyButton";
 
+// `copy` is what lands on the clipboard: the address itself for email and
+// phone, the full URL for the profiles — never the shortened display text.
 const channels = [
-  { label: "Email", value: profile.email, href: profile.gmail },
-  { label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
-  { label: "LinkedIn", value: "in/rajkumarmahto", href: profile.linkedin },
-  { label: "GitHub", value: "@Raj4709267", href: profile.github },
+  {
+    label: "Email",
+    value: profile.email,
+    href: profile.gmail,
+    copy: profile.email,
+  },
+  {
+    label: "Phone",
+    value: profile.phone,
+    href: `tel:${profile.phone.replace(/\s/g, "")}`,
+    copy: profile.phone,
+  },
+  {
+    label: "LinkedIn",
+    value: "in/rajkumarmahto",
+    href: profile.linkedin,
+    copy: profile.linkedin,
+  },
+  {
+    label: "GitHub",
+    value: "@Raj4709267",
+    href: profile.github,
+    copy: profile.github,
+  },
 ];
 
 export default function Contact() {
@@ -49,17 +72,27 @@ export default function Contact() {
         <div className="mx-auto mt-20 grid max-w-3xl gap-px overflow-hidden rounded-2xl border border-line bg-line/40 sm:grid-cols-2">
           {channels.map((channel, i) => (
             <Reveal key={channel.label} delay={i * 80}>
-              <a
-                href={channel.href}
-                target={channel.href.startsWith("http") ? "_blank" : undefined}
-                rel={channel.href.startsWith("http") ? "noreferrer" : undefined}
-                className="group flex h-full flex-col bg-bg/70 p-7 transition-colors duration-500 hover:bg-bg-soft"
-              >
+              {/* A plain div, not an anchor: the copy button can't be nested
+                  inside a link, so the link is stretched over the card and the
+                  button sits above it. */}
+              <div className="group relative flex h-full flex-col bg-bg/70 p-7 transition-colors duration-500 hover:bg-bg-soft">
+                <a
+                  href={channel.href}
+                  target={channel.href.startsWith("http") ? "_blank" : undefined}
+                  rel={channel.href.startsWith("http") ? "noreferrer" : undefined}
+                  className="absolute inset-0"
+                  aria-label={`${channel.label}: ${channel.value}`}
+                />
                 <span className="label-mono text-faint">{channel.label}</span>
-                <span className="mt-3 break-all text-[15px] text-ink transition-colors duration-300 group-hover:text-gold">
+                <span className="mt-3 break-all pr-11 text-[15px] text-ink transition-colors duration-300 group-hover:text-gold">
                   {channel.value}
                 </span>
-              </a>
+                <CopyButton
+                  value={channel.copy}
+                  label={channel.label}
+                  className="absolute right-5 top-5 z-10"
+                />
+              </div>
             </Reveal>
           ))}
         </div>
