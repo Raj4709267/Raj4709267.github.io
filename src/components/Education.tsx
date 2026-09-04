@@ -8,7 +8,7 @@ export default function Education() {
     <section id="education" className="relative py-28 sm:py-36">
       <div className="container-x">
         <SectionHeading
-          numeral="V"
+          numeral="VI"
           eyebrow="Academia"
           house="gryffindor"
           title="Schooling"

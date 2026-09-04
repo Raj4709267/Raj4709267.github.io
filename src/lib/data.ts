@@ -167,6 +167,72 @@ export const works: Work[] = [
   },
 ];
 
+export type Project = {
+  title: string;
+  spell: string;
+  blurb: string;
+  image: string;
+  tags: string[];
+  repo: string;
+  live: string;
+};
+
+/* The earlier work — self-taught builds and clones from the Masai years.
+   Screenshots were carried over from the old CRA portfolio (branch `master`)
+   and live in /public/projects. */
+export const projects: Project[] = [
+  {
+    title: "Town Talk",
+    spell: "Protean",
+    blurb:
+      "A social app for connecting with friends and sharing posts in real time — live messaging over Socket.io, JWT auth, switchable themes, responsive throughout.",
+    image: "/projects/towntalk1.webp",
+    tags: ["MongoDB", "Express", "React", "Node.js", "Socket.io", "MUI"],
+    repo: "https://github.com/Raj4709267/social_media",
+    live: "https://town-talk-connect.vercel.app/",
+  },
+  {
+    title: "Fashion Club",
+    spell: "Madam Malkin's",
+    blurb:
+      "A full-stack e-commerce store for luxury fashion — clothing, shoes, bags, accessories and jewellery, with cart, auth and an admin-side catalogue.",
+    image: "/projects/fc1.webp",
+    tags: ["MongoDB", "Express", "React", "Node.js", "Chakra UI"],
+    repo: "https://github.com/Raj4709267/human-bee-8845",
+    live: "https://fashionclub-three.vercel.app/",
+  },
+  {
+    title: "Overstock.com Clone",
+    spell: "Accio",
+    blurb:
+      "A clone of the online home-goods retailer — product listings, filtering and checkout flow rebuilt from the ground up.",
+    image: "/projects/overstock1.webp",
+    tags: ["HTML", "CSS", "JavaScript", "React", "Chakra UI"],
+    repo: "https://github.com/Raj4709267/skinny-rat-7681",
+    live: "https://over-stock-raj4709267.netlify.app/",
+  },
+  {
+    title: "Monsterindia.com Clone",
+    spell: "Point Me",
+    blurb:
+      "A clone of the global job portal that connects seekers with employers — search, listings and recruiter-facing views, built as a team.",
+    image: "/projects/monster1.webp",
+    tags: ["HTML", "CSS", "JavaScript", "React", "Chakra UI"],
+    repo: "https://github.com/pankajsajwan12/skinny-pot-4052",
+    live: "https://monster-jobs.vercel.app/",
+  },
+  {
+    title: "SmatBot.com Clone",
+    spell: "Piertotum",
+    blurb:
+      "A clone of the omnichannel AI chatbot marketing site — lead generation, support, appointment booking and surveys, built in vanilla JavaScript.",
+    image: "/projects/smatbot1.webp",
+    tags: ["HTML", "CSS", "JavaScript"],
+    repo: "https://github.com/Raj4709267/loose-governor-5352",
+    live: "https://cerulean-brigadeiros-96b16b.netlify.app/",
+  },
+];
+
 export const skills = [
   {
     house: "Languages & Frontend",
@@ -246,7 +312,8 @@ export const navLinks = [
   { href: "#about", label: "About", numeral: "I" },
   { href: "#experience", label: "Experience", numeral: "II" },
   { href: "#work", label: "Work", numeral: "III" },
-  { href: "#skills", label: "Skills", numeral: "IV" },
-  { href: "#education", label: "Education", numeral: "V" },
-  { href: "#contact", label: "Contact", numeral: "VI" },
+  { href: "#projects", label: "Projects", numeral: "IV" },
+  { href: "#skills", label: "Skills", numeral: "V" },
+  { href: "#education", label: "Education", numeral: "VI" },
+  { href: "#contact", label: "Contact", numeral: "VII" },
 ] as const;

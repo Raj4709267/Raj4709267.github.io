@@ -10,7 +10,7 @@ export default function Skills() {
     <section id="skills" className="relative py-28 sm:py-36">
       <div className="container-x">
         <SectionHeading
-          numeral="IV"
+          numeral="V"
           eyebrow="Grimoire"
           house="hufflepuff"
           title="The Toolkit"

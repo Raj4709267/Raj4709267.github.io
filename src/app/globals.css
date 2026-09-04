@@ -234,13 +234,34 @@ html.wand-active * {
   /* Its own stacking context, so the two moving fabric layers below can sit on
      z-index -1: above the cloth's own background, still beneath the lettering. */
   isolation: isolate;
+  /* A wavering hem and faintly bowed selvedges — cloth has no straight
+     edges. Point count is fixed at 23 so @keyframes cloth-hem can
+     interpolate between states. */
   clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 2.1rem),
-    50% 100%,
-    0 calc(100% - 2.1rem)
-  );
+      0 0,
+      100% 0,
+      99.1% 24%,
+      100% 52%,
+      99.4% 78%,
+      99.4% calc(100% - 2.5rem),
+      92% calc(100% - 2rem),
+      84% calc(100% - 2.35rem),
+      76% calc(100% - 1.8rem),
+      68% calc(100% - 2.15rem),
+      60% calc(100% - 1.5rem),
+      54.5% calc(100% - 0.85rem),
+      50% 100%,
+      45.5% calc(100% - 0.9rem),
+      40% calc(100% - 1.6rem),
+      32% calc(100% - 2.1rem),
+      24% calc(100% - 1.75rem),
+      16% calc(100% - 2.3rem),
+      8% calc(100% - 1.95rem),
+      0.6% calc(100% - 2.45rem),
+      0.6% 78%,
+      0 52%,
+      0.9% 24%
+    );
   background-image:
     /* the cloth curving away into shadow at either edge */
     linear-gradient(
@@ -268,8 +289,11 @@ html.wand-active * {
   transform-origin: top center;
   /* The banner swings from the rod while its hem twists out of phase. */
   animation:
-    cloth-sway 9s ease-in-out infinite,
-    cloth-hem 6.7s ease-in-out infinite;
+    cloth-sway var(--sway-dur, 9s) ease-in-out infinite,
+    cloth-hem var(--hem-dur, 6.7s) ease-in-out infinite;
+  /* Negative delays drop each banner in mid-cycle, so they start out of
+     phase with one another rather than all snapping from rest together. */
+  animation-delay: var(--sway-delay, 0s), var(--hem-delay, 0s);
 }
 
 /* Two fold layers travelling across the fabric — the ripple itself. They lean
@@ -289,37 +313,53 @@ html.wand-active * {
   pointer-events: none;
 }
 
-/* Fine folds, leaning a couple of degrees off plumb */
+/* Fine folds. The stops are deliberately unevenly spaced — real gathers
+   bunch and open rather than marching at a fixed pitch — but the period
+   still closes on itself so the drift loops without a seam. */
 .cloth::before {
-  width: calc(100% + 104px);
+  width: calc(100% + 217px);
   background-image: repeating-linear-gradient(
-    92deg,
-    rgb(0 0 0 / 0.17) 0px,
-    rgb(0 0 0 / 0.04) 13px,
-    rgb(255 255 255 / 0.055) 26px,
-    rgb(0 0 0 / 0.05) 40px,
-    rgb(0 0 0 / 0.15) 52px,
-    rgb(0 0 0 / 0.04) 66px,
-    rgb(255 255 255 / 0.04) 78px,
-    rgb(0 0 0 / 0.05) 92px,
-    rgb(0 0 0 / 0.17) 104px
+    93.5deg,
+    rgb(0 0 0 / 0.18) 0px,
+    rgb(0 0 0 / 0.05) 9px,
+    rgb(255 255 255 / 0.06) 19px,
+    rgb(0 0 0 / 0.05) 31px,
+    rgb(0 0 0 / 0.16) 44px,
+    rgb(0 0 0 / 0.04) 58px,
+    rgb(255 255 255 / 0.05) 73px,
+    rgb(0 0 0 / 0.06) 88px,
+    rgb(0 0 0 / 0.14) 101px,
+    rgb(0 0 0 / 0.04) 112px,
+    rgb(255 255 255 / 0.045) 127px,
+    rgb(0 0 0 / 0.05) 141px,
+    rgb(0 0 0 / 0.17) 158px,
+    rgb(0 0 0 / 0.045) 172px,
+    rgb(255 255 255 / 0.05) 188px,
+    rgb(0 0 0 / 0.05) 203px,
+    rgb(0 0 0 / 0.18) 217px
   );
-  animation: cloth-folds 6.5s ease-in-out infinite;
+  animation: cloth-folds var(--folds-dur, 6.5s) ease-in-out infinite;
+  animation-delay: var(--folds-delay, 0s);
 }
 
-/* Broad swells and the band of light riding them, leaning the other way */
+/* Broad swells and the band of light riding them, leaning the other way.
+   Its period is coprime-ish with the fine folds, so the two patterns take a
+   long time to line up again — that beat is what stops it looking looped. */
 .cloth::after {
-  width: calc(100% + 248px);
+  width: calc(100% + 383px);
   background-image: repeating-linear-gradient(
     86deg,
     rgb(255 255 255 / 0) 0px,
-    rgb(0 0 0 / 0.1) 46px,
-    rgb(255 255 255 / 0.035) 104px,
-    rgb(0 0 0 / 0.075) 150px,
-    rgb(255 255 255 / 0.06) 196px,
-    rgb(255 255 255 / 0) 241px
+    rgb(0 0 0 / 0.09) 41px,
+    rgb(255 255 255 / 0.04) 92px,
+    rgb(0 0 0 / 0.075) 147px,
+    rgb(255 255 255 / 0.065) 205px,
+    rgb(0 0 0 / 0.085) 262px,
+    rgb(255 255 255 / 0.035) 318px,
+    rgb(255 255 255 / 0) 383px
   );
-  animation: cloth-swell 11s ease-in-out infinite;
+  animation: cloth-swell var(--swell-dur, 11s) ease-in-out infinite;
+  animation-delay: var(--swell-delay, 0s);
 }
 
 /* The rod the cloth hangs from */
@@ -354,30 +394,84 @@ html.wand-active * {
   0%,
   100% {
     clip-path: polygon(
-      0 0,
-      100% 0,
-      100% calc(100% - 2.4rem),
-      50% 100%,
-      0 calc(100% - 1.8rem)
-    );
+        0 0,
+        100% 0,
+        99.1% 24%,
+        100% 52%,
+        99.4% 78%,
+        99.4% calc(100% - 2.5rem),
+        92% calc(100% - 2rem),
+        84% calc(100% - 2.35rem),
+        76% calc(100% - 1.8rem),
+        68% calc(100% - 2.15rem),
+        60% calc(100% - 1.5rem),
+        54.5% calc(100% - 0.85rem),
+        50% 100%,
+        45.5% calc(100% - 0.9rem),
+        40% calc(100% - 1.6rem),
+        32% calc(100% - 2.1rem),
+        24% calc(100% - 1.75rem),
+        16% calc(100% - 2.3rem),
+        8% calc(100% - 1.95rem),
+        0.6% calc(100% - 2.45rem),
+        0.6% 78%,
+        0 52%,
+        0.9% 24%
+      );
   }
-  35% {
+  34% {
     clip-path: polygon(
-      0 0,
-      100% 0,
-      100% calc(100% - 2.05rem),
-      45.5% calc(100% - 0.12rem),
-      0 calc(100% - 2.3rem)
-    );
+        0 0,
+        100% 0,
+        99.1% 24%,
+        100% 52%,
+        99.4% 78%,
+        99.4% calc(100% - 2.25rem),
+        92% calc(100% - 2.35rem),
+        84% calc(100% - 1.85rem),
+        76% calc(100% - 2.2rem),
+        68% calc(100% - 1.6rem),
+        60% calc(100% - 1.95rem),
+        52.5% calc(100% - 1.05rem),
+        47.8% calc(100% - 0.15rem),
+        43.5% calc(100% - 0.75rem),
+        40% calc(100% - 1.35rem),
+        32% calc(100% - 1.8rem),
+        24% calc(100% - 2.2rem),
+        16% calc(100% - 1.85rem),
+        8% calc(100% - 2.35rem),
+        0.6% calc(100% - 2.2rem),
+        0.6% 78%,
+        0 52%,
+        0.9% 24%
+      );
   }
-  68% {
+  67% {
     clip-path: polygon(
-      0 0,
-      100% 0,
-      100% calc(100% - 1.8rem),
-      54.5% calc(100% - 0.34rem),
-      0 calc(100% - 2.35rem)
-    );
+        0 0,
+        100% 0,
+        99.1% 24%,
+        100% 52%,
+        99.4% 78%,
+        99.4% calc(100% - 2.4rem),
+        92% calc(100% - 1.75rem),
+        84% calc(100% - 2.2rem),
+        76% calc(100% - 1.95rem),
+        68% calc(100% - 2.35rem),
+        60% calc(100% - 1.7rem),
+        56.5% calc(100% - 0.95rem),
+        52.2% calc(100% - 0.08rem),
+        47.5% calc(100% - 1rem),
+        40% calc(100% - 1.75rem),
+        32% calc(100% - 1.6rem),
+        24% calc(100% - 1.9rem),
+        16% calc(100% - 2.25rem),
+        8% calc(100% - 1.7rem),
+        0.6% calc(100% - 2.35rem),
+        0.6% 78%,
+        0 52%,
+        0.9% 24%
+      );
   }
 }
 
@@ -389,16 +483,16 @@ html.wand-active * {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   22% {
-    transform: translate3d(-33px, 2px, 0) rotate(0.2deg);
+    transform: translate3d(-69px, 2px, 0) rotate(0.2deg);
   }
   46% {
-    transform: translate3d(-51px, -1.5px, 0) rotate(-0.16deg);
+    transform: translate3d(-106px, -1.5px, 0) rotate(-0.16deg);
   }
   71% {
-    transform: translate3d(-85px, 1.5px, 0) rotate(0.14deg);
+    transform: translate3d(-177px, 1.5px, 0) rotate(0.14deg);
   }
   100% {
-    transform: translate3d(-104px, 0, 0) rotate(0deg);
+    transform: translate3d(-217px, 0, 0) rotate(0deg);
   }
 }
 
@@ -407,13 +501,13 @@ html.wand-active * {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   30% {
-    transform: translate3d(-62px, -2.5px, 0) rotate(-0.18deg);
+    transform: translate3d(-98px, -2.5px, 0) rotate(-0.18deg);
   }
   62% {
-    transform: translate3d(-163px, 2.5px, 0) rotate(0.16deg);
+    transform: translate3d(-259px, 2.5px, 0) rotate(0.16deg);
   }
   100% {
-    transform: translate3d(-241px, 0, 0) rotate(0deg);
+    transform: translate3d(-383px, 0, 0) rotate(0deg);
   }
 }
 
