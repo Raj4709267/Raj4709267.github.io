@@ -7,8 +7,16 @@ type CopyButtonProps = {
   value: string;
   /** Names the thing being copied, for the tooltip and screen readers. */
   label: string;
-  className?: string;
+  /** "inverted" sits on the dark contact panel. */
+  tone?: "default" | "inverted";
 };
+
+const tones = {
+  default:
+    "h-8 w-8 rounded-md border-line bg-surface hover:border-line-strong hover:text-ink",
+  inverted:
+    "h-11 w-11 rounded-full border-invert-ink/20 hover:border-invert-ink/50",
+} as const;
 
 /** Falls back to a hidden textarea where the async clipboard API is blocked. */
 async function writeToClipboard(value: string) {
@@ -32,7 +40,7 @@ async function writeToClipboard(value: string) {
 export default function CopyButton({
   value,
   label,
-  className = "",
+  tone = "default",
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -40,9 +48,7 @@ export default function CopyButton({
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = async (event: React.MouseEvent) => {
-    // The whole card is a link — keep the click from navigating.
     event.preventDefault();
-    event.stopPropagation();
 
     if (!(await writeToClipboard(value))) return;
 
@@ -57,9 +63,15 @@ export default function CopyButton({
       onClick={copy}
       aria-label={copied ? `${label} copied` : `Copy ${label}`}
       title={copied ? "Copied" : `Copy ${label}`}
-      className={`grid h-8 w-8 place-items-center rounded-full border border-line bg-surface text-faint opacity-70 transition-all duration-300 hover:border-line-strong hover:text-gold hover:opacity-100 focus-visible:opacity-100 ${
-        copied ? "border-line-strong text-gold opacity-100" : ""
-      } ${className}`}
+      className={`grid shrink-0 place-items-center border transition-colors ${tones[tone]} ${
+        tone === "inverted"
+          ? copied
+            ? "text-invert-ink"
+            : "text-invert-ink/70 hover:text-invert-ink"
+          : copied
+            ? "text-accent"
+            : "text-faint"
+      }`}
     >
       <span aria-live="polite" className="sr-only">
         {copied ? `${label} copied to clipboard` : ""}

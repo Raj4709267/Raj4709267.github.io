@@ -1,83 +1,97 @@
-import { profile } from "@/lib/data";
-import SectionHeading from "./SectionHeading";
-import Reveal from "./Reveal";
+import { education, focusAreas } from "@/lib/data";
+import Section from "./Section";
 
-const pillars = [
+/* One icon and tint per focus area, in the same order as `focusAreas`. */
+const looks = [
   {
-    title: "Streaming & Real-Time",
-    body: "Interfaces that render while the data is still arriving — incremental parsing, SSE, and partial hydration that make latency invisible.",
+    tint: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+    path: "M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3",
   },
   {
-    title: "Performance",
-    body: "Code splitting, SSR, render budgets, and profiling. Fast is a feature, and it is the one users notice first.",
+    tint: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+    path: "M3 5h18v11H3zM8 20h8M12 16v4M7 9h4M7 12h7",
   },
   {
-    title: "Architecture",
-    body: "Domain-split state, request-scoped data layers, and tenant isolation — structure that stays legible as the product grows.",
+    tint: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    path: "M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 17.5l9 5 9-5",
   },
   {
-    title: "Ownership",
-    body: "0→1 to production: scoping, building, integrating, shipping, and holding the pager afterwards.",
+    tint: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    path: "M20 6 9 17l-5-5",
   },
-];
+] as const;
 
 export default function About() {
   return (
-    <section id="about" className="relative py-28 sm:py-36">
-      <div className="container-x">
-        <SectionHeading
-          numeral="I"
-          eyebrow="Lumos"
-          house="gryffindor"
-          title="The Practitioner"
-        />
+    <Section id="about" index="01" eyebrow="About" title="What I work on">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div className="reveal space-y-5 text-base leading-7 text-muted sm:text-[17px] sm:leading-8">
+          <p>
+            Most of my work has been on the parts of a product where the
+            frontend carries real logic: rendering model output while it is
+            still streaming, keeping a video timeline accurate to the frame, and
+            letting someone retry a payment that failed halfway without losing
+            their place.
+          </p>
+          <p>
+            I prefer owning a feature end to end, from the data layer and API
+            integration to the UI and how it behaves in production. I put shared
+            groundwork in early, like a typed data layer, a component system and
+            error boundaries, so new features stay quick to build. At Hypergro I
+            also mentored three interns.
+          </p>
+          <p>
+            I came to software from a commerce degree, through Masai
+            School&apos;s full-stack program, and started out building
+            rule-driven form UIs as an intern at Zimyo.
+          </p>
 
-        <div className="mt-14 grid gap-14 lg:grid-cols-[1.1fr_1fr]">
-          <Reveal>
-            {/* Illuminated first letter, as in an old manuscript */}
-            <p className="font-serif text-2xl font-light leading-[1.6] text-ink first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-display first-letter:text-[4.5rem] first-letter:leading-[0.8] first-letter:text-gold sm:text-[1.6rem]">
-              {profile.summary}
-            </p>
-
-            <div className="mt-10 flex items-center gap-4">
-              <span className="hairline h-px flex-1" />
-              <span className="label-mono text-faint">Est. 2023</span>
-              <span className="hairline h-px flex-1" />
-            </div>
-
-            <p className="mt-10 text-[15px] leading-[1.9] text-muted">
-              I work best where the frontend stops being a view layer and starts
-              being a system: parsers that read half-written payloads, timelines
-              measured in frames rather than pixels, billing flows that must
-              never lose a transaction. Currently the sole frontend engineer on a
-              multi-tenant AI platform at{" "}
-              <span className="text-gold">Hypergro.ai</span>, where I have shipped
-              everything from the ad-generation stream to the video editor to the
-              checkout.
-            </p>
-          </Reveal>
-
-          <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line/40 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-            {pillars.map((pillar, i) => (
-              <Reveal
-                key={pillar.title}
-                delay={i * 90}
-                className="bg-bg/70 p-7 transition-colors duration-500 hover:bg-bg-soft"
-              >
-                <div className="label-mono text-gold/70">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <h3 className="mt-4 font-title text-xl text-ink">
-                  {pillar.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {pillar.body}
-                </p>
-              </Reveal>
-            ))}
+          <div className="pt-4">
+            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-faint">
+              Education
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {education.map((item) => (
+                <li key={item.school} className="flex items-baseline justify-between gap-4 text-sm">
+                  <span>
+                    <span className="font-medium text-ink">{item.school}</span>
+                    <span className="block text-muted">{item.program}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-xs text-faint">{item.period}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
+
+        <ul className="grid gap-4 self-start sm:grid-cols-2">
+          {focusAreas.map((area, i) => (
+            <li
+              key={area.title}
+              className="reveal rounded-2xl border border-line bg-surface p-6 transition-shadow duration-300 hover:border-line-strong hover:shadow-[0_12px_30px_-18px_rgb(0_0_0/0.25)]"
+            >
+              <span className={`grid h-10 w-10 place-items-center rounded-xl ${looks[i].tint}`}>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={looks[i].path} />
+                </svg>
+              </span>
+              <h3 className="mt-5 text-base font-semibold tracking-tight text-ink">
+                {area.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-muted">{area.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </Section>
   );
 }

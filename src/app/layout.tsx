@@ -1,100 +1,71 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Cinzel,
-  Cinzel_Decorative,
-  Cormorant_Garamond,
-  Inter,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { profile } from "@/lib/data";
+import { profile, site } from "@/lib/data";
 
-/* The carved, logo-like display face — used for the name and the big calls. */
-const cinzelDecorative = Cinzel_Decorative({
-  variable: "--font-cinzel-decorative",
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
-  display: "swap",
-});
-
-/* Roman capitals for section titles and headings. */
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-/* Old-book prose. */
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  variable: "--font-mono-face",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
 });
 
-const description = `${profile.role} · ${profile.tagline}`;
+const title = `${profile.name} · Frontend Engineer`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rajkumarmahto.dev"),
-  title: {
-    default: `${profile.name} — ${profile.role}`,
-    template: `%s · ${profile.name}`,
-  },
-  description,
+  metadataBase: new URL(site.url),
+  title,
+  description: profile.description,
   keywords: [
     "Raj Kumar Mahto",
     "Frontend Engineer",
+    "Full-Stack Engineer",
     "React",
     "Next.js",
     "Remix",
     "TypeScript",
     "Remotion",
-    "Streaming UI",
+    "AI streaming UI",
   ],
-  authors: [{ name: profile.name }],
+  authors: [{ name: profile.name, url: site.url }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `${profile.name} — ${profile.role}`,
-    description,
+    title,
+    description: profile.description,
+    url: "/",
+    siteName: profile.name,
     type: "profile",
     locale: "en_IN",
   },
   twitter: {
-    card: "summary_large_image",
-    title: `${profile.name} — ${profile.role}`,
-    description,
+    card: "summary",
+    title,
+    description: profile.description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#080a10" },
-    { media: "(prefers-color-scheme: light)", color: "#f3ecdd" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
   ],
 };
 
-/* Set the theme before first paint so the parchment never flashes. */
-const themeScript = `(function(){try{var t=localStorage.getItem("rkm-theme");if(t==="lumos"){document.documentElement.classList.add("lumos")}}catch(e){}})();`;
+/* Apply the saved or system theme before first paint, so there is no flash. */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cinzelDecorative.variable} ${cinzel.variable} ${cormorant.variable} ${inter.variable} ${mono.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

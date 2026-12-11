@@ -1,147 +1,153 @@
 import Image from "next/image";
-import { profile, stats } from "@/lib/data";
-import Starfield from "./Starfield";
-import Crest from "./Crest";
-import RoleCycler from "./RoleCycler";
+import { highlights, profile } from "@/lib/data";
+import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
+
+const socials = [
+  { label: "GitHub", href: profile.github, Icon: GitHubIcon },
+  { label: "LinkedIn", href: profile.linkedin, Icon: LinkedInIcon },
+  { label: "Email", href: `mailto:${profile.email}`, Icon: MailIcon },
+];
+
+const stack = ["React", "TypeScript", "Remix", "Node.js"];
 
 export default function Hero() {
   return (
-    <section
-      id="top"
-      className="relative flex min-h-svh items-center overflow-hidden pt-24"
-    >
-      <Starfield />
+    <section id="top" className="relative -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
+      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
 
-      <div className="container-x relative z-10 py-16">
-        <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="container-x relative pb-20 pt-14 sm:pb-28 sm:pt-24">
+        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16">
           <div>
-            <p
-              className="label-mono flex items-center gap-3 text-gold animate-drift-in"
-              style={{ animationDelay: "80ms" }}
-            >
-              <span className="h-px w-10 bg-gold/60" />
-              {profile.location} · Available for work
-            </p>
-
-            <h1
-              className="mt-7 font-display text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[1.02] tracking-[0.02em] animate-drift-in"
-              style={{ animationDelay: "180ms" }}
-            >
-              <span className="block text-ink">Raj Kumar</span>
-              <span className="gilded block">Mahto</span>
-            </h1>
-
-            <div
-              className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 animate-drift-in"
-              style={{ animationDelay: "300ms" }}
-            >
-              <RoleCycler
-                roles={profile.roles}
-                className="font-title text-2xl text-ink sm:text-3xl"
+            <div className="flex animate-rise items-center gap-4">
+              {/* Small avatar on phones and tablets; the large photo takes over on desktop. */}
+              <Image
+                src="/raj.jpg"
+                alt=""
+                width={64}
+                height={64}
+                priority
+                className="h-14 w-14 rounded-full border border-line object-cover object-top lg:hidden"
               />
-              <span className="hidden h-4 w-px bg-line-strong sm:block" />
-              <span className="label-mono text-muted">
-                {profile.title} @ {profile.company}
-              </span>
+              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                </span>
+                Open to new roles · {profile.location}
+              </p>
             </div>
 
-            <p
-              className="mt-7 max-w-xl text-[15px] leading-[1.85] text-muted animate-drift-in sm:text-base"
-              style={{ animationDelay: "400ms" }}
-            >
-              {profile.tagline} Three years spent on streaming interfaces,
-              frame-accurate editors, and architecture that holds up under
-              production load — owning products from the first commit to the
-              last deploy.
+            <h1 className="mt-7 animate-rise text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.04em] text-ink [animation-delay:60ms] sm:text-6xl xl:text-7xl">
+              {profile.name}
+            </h1>
+            <p className="mt-4 animate-rise text-xl font-medium tracking-tight [animation-delay:120ms] sm:text-2xl">
+              <span className="text-accent">Frontend Engineer</span>
+              <span className="text-faint"> / </span>
+              <span className="text-muted">Full-Stack Product Engineer</span>
             </p>
 
-            <div
-              className="mt-10 flex flex-wrap items-center gap-4 animate-drift-in"
-              style={{ animationDelay: "520ms" }}
-            >
-              <a
-                href="#work"
-                className="group relative overflow-hidden rounded-full bg-gold px-8 py-3.5 label-mono text-bg transition-transform duration-300 hover:-translate-y-0.5"
-              >
-                <span className="relative z-10">View Selected Work</span>
-                <span className="absolute inset-0 -translate-x-full bg-gold-soft transition-transform duration-500 group-hover:translate-x-0" />
-              </a>
+            <p className="mt-7 max-w-xl animate-rise text-base leading-7 text-muted [animation-delay:180ms] sm:text-lg sm:leading-8">
+              I build web applications in React, TypeScript and Remix, most
+              recently AI-powered SaaS products. For almost three years at{" "}
+              <span className="font-medium text-ink">Hypergro.ai</span> I was the
+              sole frontend engineer on a multi-tenant ad-creation platform,
+              taking it from the first commit to 1k+ brands in production.
+            </p>
+
+            <div className="mt-10 flex animate-rise flex-wrap items-center gap-3 [animation-delay:240ms]">
               <a
                 href="#contact"
-                className="rounded-full border border-line-strong px-8 py-3.5 label-mono text-ink transition-colors duration-300 hover:border-gold hover:text-gold"
+                className="group inline-flex h-11 items-center gap-2 rounded-full bg-invert px-6 text-sm font-medium text-invert-ink transition-opacity hover:opacity-85"
               >
-                Send an Owl
+                Get in touch
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+                  →
+                </span>
               </a>
+              <a
+                href={profile.resume}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex h-11 items-center gap-1.5 rounded-full border border-line-strong bg-surface px-6 text-sm font-medium text-ink transition-colors hover:border-faint"
+              >
+                View resume
+                <ArrowUpRightIcon />
+              </a>
+              <ul className="flex items-center gap-1 sm:ml-2">
+                {socials.map(({ label, href, Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      aria-label={label}
+                      title={label}
+                      className="grid h-11 w-11 place-items-center rounded-full text-muted transition-colors hover:bg-subtle hover:text-ink"
+                    >
+                      <Icon className="h-[18px] w-[18px]" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
+          </div>
 
-            {/* Specialisations */}
+          {/* Photo card, desktop only. */}
+          <figure className="relative mx-auto hidden w-full max-w-sm animate-rise [animation-delay:200ms] lg:block">
             <div
-              className="mt-12 flex flex-wrap gap-2 animate-drift-in"
-              style={{ animationDelay: "620ms" }}
+              aria-hidden="true"
+              className="absolute -inset-3 -z-10 rotate-3 rounded-[2rem] border border-line bg-subtle"
+            />
+            <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_24px_60px_-30px_rgb(0_0_0/0.35)]">
+              <Image
+                src="/raj.jpg"
+                alt={`Photo of ${profile.name}`}
+                width={460}
+                height={460}
+                priority
+                sizes="384px"
+                className="aspect-square w-full object-cover"
+              />
+              <figcaption className="flex items-center justify-between gap-3 border-t border-line px-5 py-4">
+                <span>
+                  <span className="block text-sm font-semibold text-ink">{profile.name}</span>
+                  <span className="block text-xs text-muted">SDE-2 · Hypergro.ai, 2023–2026</span>
+                </span>
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-accent-soft text-accent">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12" />
+                  </svg>
+                </span>
+              </figcaption>
+            </div>
+            <ul
+              aria-label="Main stack"
+              className="absolute -left-8 top-8 flex flex-col gap-1.5 rounded-2xl border border-line bg-surface p-3 shadow-[0_12px_30px_-16px_rgb(0_0_0/0.3)]"
             >
-              {profile.incantations.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-line bg-surface px-4 py-2 text-xs tracking-wide text-muted"
-                >
+              <li className="px-1 pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">Stack</li>
+              {stack.map((item) => (
+                <li key={item} className="flex items-center gap-2 px-1 text-xs font-medium text-ink">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
                   {item}
-                </span>
+                </li>
               ))}
-            </div>
-          </div>
-
-          {/* Crest medallion */}
-          <div
-            className="relative hidden justify-self-center lg:block animate-drift-in"
-            style={{ animationDelay: "700ms" }}
-          >
-            <div className="absolute inset-0 rounded-full bg-gold/10 blur-3xl" />
-            <div className="relative grid h-72 w-72 place-items-center rounded-full border border-line">
-              <div className="absolute inset-6 rounded-full border border-line/60" />
-              <div className="absolute inset-0 animate-flicker rounded-full [background:conic-gradient(from_180deg,transparent,var(--glow),transparent_60%)]" />
-              <span className="relative block">
-                {/* The Sorting Hat crowning the crest. The box crops the
-                    image's dangling straps down to the hat itself. */}
-                <span className="pointer-events-none absolute -left-[27px] -top-[87px] z-10 h-[106px] w-[198px] overflow-hidden">
-                  <Image
-                    src="/sorting-hat.png"
-                    alt=""
-                    width={396}
-                    height={396}
-                    priority
-                    className="h-full w-full -rotate-12 object-cover object-top drop-shadow-[0_6px_18px_rgba(0,0,0,0.5)]"
-                  />
-                </span>
-                <Crest className="relative h-40 w-36 text-gold" />
-              </span>
-            </div>
-          </div>
+            </ul>
+          </figure>
         </div>
 
-        {/* Stat ledger */}
-        <div
-          className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line/50 animate-drift-in sm:grid-cols-4"
-          style={{ animationDelay: "800ms" }}
-        >
-          {stats.map((stat) => (
-            <div key={stat.label} className="bg-bg/70 px-6 py-7 text-center">
-              <div className="font-title text-4xl font-normal text-gold">
-                {stat.value}
-              </div>
-              <div className="mt-2 label-mono text-faint">{stat.label}</div>
+        <dl className="mt-16 grid animate-rise grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line [animation-delay:300ms] lg:grid-cols-4">
+          {highlights.map((item) => (
+            <div key={item.label} className="bg-surface p-5 sm:p-6">
+              <dt className="sr-only">{item.label}</dt>
+              <dd>
+                <span className="block text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+                  {item.value}
+                </span>
+                <span className="mt-2 block text-sm leading-5 text-muted">{item.label}</span>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
-
-      <a
-        href="#about"
-        aria-label="Scroll to about"
-        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-faint transition-colors hover:text-gold md:flex"
-      >
-        <span className="label-mono">Scroll</span>
-        <span className="h-10 w-px bg-linear-to-b from-gold to-transparent" />
-      </a>
     </section>
   );
 }
