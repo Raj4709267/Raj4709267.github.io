@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { navLinks, profile } from "@/lib/data";
 import ThemeToggle from "./ThemeToggle";
+import ResumeMenu from "./ResumeMenu";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -77,14 +78,12 @@ export default function Header() {
 
           <div className="flex items-center gap-1">
             <ThemeToggle />
-            <a
-              href={profile.resume}
-              target="_blank"
-              rel="noopener"
-              className="ml-1 hidden rounded-full bg-invert px-4 py-1.5 text-sm font-medium text-invert-ink transition-opacity hover:opacity-85 sm:inline-block"
-            >
-              Resume
-            </a>
+            <div className="ml-1 hidden sm:block">
+              <ResumeMenu
+                label="Resume"
+                className="rounded-full bg-invert px-4 py-1.5 text-sm font-medium text-invert-ink transition-opacity hover:opacity-85"
+              />
+            </div>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -126,7 +125,7 @@ export default function Header() {
                 </a>
               </li>
             ))}
-            <li>
+            <li className="mt-1 border-t border-line pt-1">
               <a
                 href={profile.resume}
                 target="_blank"
@@ -134,7 +133,17 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 className="block rounded-lg px-3 py-2.5 font-medium text-ink hover:bg-subtle"
               >
-                Resume (PDF)
+                View resume
+              </a>
+            </li>
+            <li>
+              <a
+                href={profile.resume}
+                download="Raj_Kumar_Mahto_Resume.pdf"
+                onClick={() => setOpen(false)}
+                className="block rounded-lg px-3 py-2.5 font-medium text-ink hover:bg-subtle"
+              >
+                Download resume (PDF)
               </a>
             </li>
           </ul>

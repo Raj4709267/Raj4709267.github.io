@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { highlights, profile } from "@/lib/data";
-import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
+import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
+import ResumeMenu from "./ResumeMenu";
 
 const socials = [
   { label: "GitHub", href: profile.github, Icon: GitHubIcon },
@@ -12,7 +13,7 @@ const stack = ["React", "TypeScript", "Remix", "Node.js"];
 
 export default function Hero() {
   return (
-    <section id="top" className="relative -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
+    <section id="top" className="relative -mt-[4.5rem] overflow-x-clip pt-[4.5rem]">
       <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
 
       <div className="container-x relative pb-20 pt-14 sm:pb-28 sm:pt-24">
@@ -64,15 +65,11 @@ export default function Hero() {
                   →
                 </span>
               </a>
-              <a
-                href={profile.resume}
-                target="_blank"
-                rel="noopener"
-                className="inline-flex h-11 items-center gap-1.5 rounded-full border border-line-strong bg-surface px-6 text-sm font-medium text-ink transition-colors hover:border-faint"
-              >
-                View resume
-                <ArrowUpRightIcon />
-              </a>
+              <ResumeMenu
+                label="Resume"
+                align="left"
+                className="h-11 rounded-full border border-line-strong bg-surface px-6 text-sm font-medium text-ink transition-colors hover:border-faint"
+              />
               <ul className="flex items-center gap-1 sm:ml-2">
                 {socials.map(({ label, href, Icon }) => (
                   <li key={label}>
